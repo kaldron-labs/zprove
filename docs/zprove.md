@@ -5,10 +5,7 @@ Run executables and scripts that emit TAP, or replay TAP from saved files.
     zprove [options] [emitters] [:: arguments]
 
 Discover `t/*.t` when no inputs or history selectors are supplied.
-Use `--help` for this usage or `--man` for the full manual.
-
-Common options include `-j/--jobs N`, `-e/--exec COMMAND`, `-m/--merge`,
-`--tapversion N`, `-v/--verbose`, `--state SELECTORS`, and `-a/--archive DEST`.
+Use `-h` or `--help` to display usage and options.
 
 ## Running tests
 
@@ -28,7 +25,7 @@ Common options include `-j/--jobs N`, `-e/--exec COMMAND`, `-m/--merge`,
 
 - `-v, --verbose` prints TAP. `-q, --quiet` suppresses progress rows. `-Q, --QUIET` displays the summary.
 - `-f, --failures`, `-o, --comments`, `-p, --parse` and `--directives` display selected TAP lines.
-- `-c, --color, --colour` enable color. `--nocolor` and `--nocolour` disable it.
+- `-c, --color` enables color. `--nocolor` disables it.
 - `--utf` and `--noutf` select Unicode or ASCII indicators.
 - `--count` and `--nocount` control live assertion counts. `--poll MS` sets their refresh interval.
 - `-x` expands one subtest level. `--expand N` sets the depth.

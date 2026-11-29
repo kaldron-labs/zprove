@@ -4,6 +4,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { openArchive } from './archive.js';
 import { Display } from './display.js';
+import { help } from './help.js';
 import { run } from './run.js';
 import { loadRules, makeSchedule } from './scheduler.js';
 import { selectFiles } from './select.js';
@@ -13,7 +14,7 @@ const flags = {
   verbose: 'v', failures: 'f', comments: 'o', shuffle: 's', color: 'c', colour: '',
   count: '', utf: '', x: 'x', dry: 'D', recurse: 'r', reverse: '', parse: 'p',
   quiet: 'q', QUIET: 'Q', merge: 'm', directives: '', normalize: '', timer: '',
-  'ignore-exit': '', trap: '', help: 'h', '?': '?', man: 'H', version: 'V'
+  'ignore-exit': '', trap: '', help: 'h', '?': '?', version: 'V'
 };
 const values = { exec: 'e', archive: 'a', jobs: 'j', ext: '', state: '', statefile: '', rules: '',
   tapversion: '', expand: '', poll: '', width: '' };
@@ -143,9 +144,8 @@ export async function main(argv) {
     console.log(`zprove ${version}`);
     return 0;
   }
-  if (options.help || options.man) {
-    const content = readFileSync(new URL('../docs/zprove.md', import.meta.url), 'utf8');
-    process.stdout.write(options.man ? content : content.split('\n## ')[0] + '\n');
+  if (options.help) {
+    process.stdout.write(help);
     return 0;
   }
   const statefile = options.statefile ?? (process.platform === 'win32' ? '_prove' : '.prove');

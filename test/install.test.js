@@ -58,7 +58,9 @@ test('npm and pnpm install and execute the same packed CLI', { timeout: 180000 }
       tool(manager, manager === 'npm' ? ['install', '--no-audit', '--no-fund', tarball] : ['add', tarball], install);
       const bin = path.join(install, 'node_modules', '.bin', process.platform === 'win32' ? 'zprove.cmd' : 'zprove');
       expect(tool(bin, ['--norc', '--version'], usage).trim()).toBe('zprove 0.1.0');
-      expect(tool(bin, ['--norc', '--man'], usage)).toContain('## Run history');
+      const help = tool(bin, ['--norc', '--help'], usage);
+      expect(help).toMatch(/^Usage: zprove /);
+      expect(tool(bin, ['--norc', '-h'], usage)).toBe(help);
       expect(tool(bin, ['--norc', 'saved.tap'], usage)).toContain('Result: PASS');
       expect(() => tool(bin, ['--norc', 'bad.tap'], usage)).toThrow();
       if (process.platform === 'win32') {

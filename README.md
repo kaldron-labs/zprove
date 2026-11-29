@@ -27,7 +27,7 @@ zprove captured.tap
 zprove --state=failed,save
 ```
 
-Run `zprove --help` for usage or `zprove --man` for the [full option reference](docs/zprove.md).
+Run `zprove --help` (or `zprove -h`) for usage and options. See the [full option reference](docs/zprove.md) for details.
 
 ## Development
 

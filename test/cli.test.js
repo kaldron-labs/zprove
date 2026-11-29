@@ -25,11 +25,26 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
-test('version, manual and CLI names', () => {
+test('version and CLI names', () => {
   expect(run(['--version']).stdout).toBe('zprove 0.1.0\n');
-  expect(run(['--man']).stdout).toContain('## Run history');
+  expect(run(['--man']).status).toBe(1);
+  expect(run(['-H']).status).toBe(1);
   expect(run(['--force']).status).toBe(1);
   expect(run(['--no-colour', '--no-count', '--no-utf', 'pass.tap']).status).toBe(0);
+});
+
+test('prints plain-text usage and options to stdout and exits before running tests', () => {
+  const result = run(['--help', 'fail.tap']);
+  expect(result.status).toBe(0);
+  expect(result.stderr).toBe('');
+  expect(result.stdout).toMatch(/^Usage: zprove /);
+  for (const option of ['--help', '--version', '--jobs', '--state', '--rules', '--archive', '--color', '--nocolor']) {
+    expect(result.stdout).toContain(option);
+  }
+  expect(result.stdout).not.toMatch(/^#|`|--man|colour|Result:/m);
+  for (const alias of ['-h', '-?']) {
+    expect(run([alias])).toMatchObject({ status: 0, stdout: result.stdout, stderr: '' });
+  }
 });
 
 test('appends names from stdin after explicit selections', () => {
