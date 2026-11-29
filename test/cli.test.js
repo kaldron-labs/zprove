@@ -26,7 +26,7 @@ beforeEach(() => {
 afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
 test('version and CLI names', () => {
-  expect(run(['--version']).stdout).toBe('zprove 0.1.0\n');
+  expect(run(['--version']).stdout).toBe('zprove 0.1.1\n');
   expect(run(['--man']).status).toBe(1);
   expect(run(['-H']).status).toBe(1);
   expect(run(['--force']).status).toBe(1);

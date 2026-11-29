@@ -1,6 +1,6 @@
 {
   "name": "zprove",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A command-line TAP runner with live terminal reporting",
   "type": "module",
   "bin": {
