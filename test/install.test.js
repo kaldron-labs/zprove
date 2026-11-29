@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -13,8 +13,21 @@ function tool(executable, args, cwd) {
     const directCli = executable === 'npm'
       ? path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js')
       : executable === 'pnpm' ? process.env.npm_execpath : undefined;
-    if (directCli && /\.[cm]?js$/.test(directCli) && existsSync(directCli)) {
-      return execFileSync(process.execPath, [directCli, ...args], { cwd, encoding: 'utf8', timeout: 90000 });
+    if (directCli && existsSync(directCli)) {
+      if (/\.[cm]?js$/i.test(directCli)) {
+        return execFileSync(process.execPath, [directCli, ...args], { cwd, encoding: 'utf8', timeout: 90000 });
+      }
+      if (/\.exe$/i.test(directCli)) {
+        return execFileSync(directCli, args, { cwd, encoding: 'utf8', timeout: 90000 });
+      }
+    }
+    if (executable === 'pnpm' || executable === 'npm') {
+      const candidates = spawnSync('where.exe', [executable], { encoding: 'utf8' }).stdout?.split(/\r?\n/) ?? [];
+      executable = candidates.find(name => /\.exe$/i.test(name))
+        ?? candidates.find(name => /\.(?:cmd|bat)$/i.test(name)) ?? executable;
+    }
+    if (/\.exe$/i.test(executable)) {
+      return execFileSync(executable, args, { cwd, encoding: 'utf8', timeout: 90000 });
     }
     const command = [executable, ...args].map(value => `"${value}"`).join(' ');
     return execFileSync(process.env.ComSpec ?? 'cmd.exe', ['/d', '/v:off', '/s', '/c', `"${command}"`], {
