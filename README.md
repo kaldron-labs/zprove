@@ -1,15 +1,22 @@
 # zprove
 
+[![CI/CD](https://github.com/kaldron-labs/zprove/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/kaldron-labs/zprove/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/kaldron-labs/zprove)](https://github.com/kaldron-labs/zprove/releases/latest)
+[![Node.js 22.12 or later](https://img.shields.io/badge/Node.js-%E2%89%A522.12-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Run any program that emits TAP and get a live terminal report with colors, nested progress, and millisecond timing. The command also reads saved TAP files, schedules parallel jobs, preserves version 1 test history, and writes TAP archives.
 
 ## Install
 
+Requires Node.js 22.12 or later. Install from the [GitHub release](https://github.com/kaldron-labs/zprove/releases) with either package manager:
+
 ```sh
-npm install --global zprove
-pnpm add --global zprove
+npm install --global https://github.com/kaldron-labs/zprove/releases/download/v0.1.0/zprove-0.1.0.tgz
+pnpm add --global https://github.com/kaldron-labs/zprove/releases/download/v0.1.0/zprove-0.1.0.tgz
 ```
 
-Requires Node.js 22.12 or later.
+The package manager downloads the tarball and installs the `zprove` command. No local build is required.
 
 ## Run
 

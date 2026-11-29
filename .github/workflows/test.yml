@@ -1,4 +1,4 @@
-name: Test zprove
+name: Test and release zprove
 
 on: [push, pull_request]
 
@@ -29,3 +29,28 @@ jobs:
       - run: npm install --global pnpm@12.18.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [test, without-perl]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pack and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Release tag must match package.json version v$version"
+            exit 1
+          fi
+
+          npm pack --pack-destination "$RUNNER_TEMP"
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/zprove-$version.tgz" \
+            --verify-tag --generate-notes
