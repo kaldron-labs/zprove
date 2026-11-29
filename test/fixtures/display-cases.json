@@ -1,0 +1,36 @@
+[
+  {
+    "flags": [],
+    "stdout": "pass.tap ................ ok\nfail.tap ................ \nFailed 1/1 subtests \nskip-all.tap ............ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "-v"
+    ],
+    "stdout": "pass.tap ................ \n1..1\nok 1\nok\nfail.tap ................ \n1..1\nnot ok 1\nFailed 1/1 subtests \nskip-all.tap ............ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "-Q"
+    ],
+    "stdout": "\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "--timer"
+    ],
+    "stdout": "[<clock>] pass.tap ..... ok <<ms> (<ms> usr + <ms> sys = <ms> CPU)\n[<clock>] fail.tap ..... \nFailed 1/1 subtests \n[<clock>] skip-all.tap ... skipped: unavailable\n[<clock>]\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "--width",
+      "60"
+    ],
+    "stdout": "pass.tap ................................................ ok\nfail.tap ................................................ \nFailed 1/1 subtests \nskip-all.tap ............................................ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  }
+]

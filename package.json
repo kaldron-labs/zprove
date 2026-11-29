@@ -1,0 +1,45 @@
+{
+  "name": "zprove",
+  "version": "0.1.0",
+  "description": "A command-line TAP runner with live terminal reporting",
+  "type": "module",
+  "bin": {
+    "zprove": "bin/zprove.js"
+  },
+  "files": [
+    "bin/zprove.js",
+    "src",
+    "docs/zprove.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "yaml": "^2.9.1",
+    "tar-stream": "^3.3.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12",
+    "tar": "^8.0.2"
+  },
+  "optionalDependencies": {
+    "@koromix/koffi-linux-arm": "3.3.8",
+    "@koromix/koffi-linux-arm64": "3.3.8",
+    "@koromix/koffi-linux-ia32": "3.3.8",
+    "@koromix/koffi-linux-x64": "3.3.8",
+    "@koromix/koffi-linux-riscv64": "3.3.8",
+    "@koromix/koffi-win32-ia32": "3.3.8",
+    "@koromix/koffi-win32-x64": "3.3.8",
+    "@koromix/koffi-win32-arm64": "3.3.8",
+    "@koromix/koffi-darwin-x64": "3.3.8",
+    "@koromix/koffi-darwin-arm64": "3.3.8",
+    "@koromix/koffi-linux-loong64": "3.3.8",
+    "@koromix/koffi-linux-ppc64": "3.3.8"
+  }
+}

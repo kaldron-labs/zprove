@@ -1,0 +1,12 @@
+/node_modules/
+/coverage/
+.prove
+_prove
+.prove.lock
+_prove.lock
+*.tgz
+!test/fixtures/archive-v1.tgz
+/tags
+GPATH
+GRTAGS
+GTAGS

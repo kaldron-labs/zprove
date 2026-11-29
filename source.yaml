@@ -1,0 +1,5 @@
+files:
+  - bin/*.js
+  - src/**/*.js
+  - test/**/*.js
+  - test/**/*.c

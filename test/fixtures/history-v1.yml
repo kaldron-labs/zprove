@@ -1,0 +1,24 @@
+---
+generation: 1
+last_run_time: 1795973283.30302
+tests:
+  fail.tap:
+    elapsed: 6.89029693603516e-05
+    gen: 1
+    last_fail_time: 1795973283.30285
+    last_result: 2
+    last_run_time: 1795973283.30285
+    last_todo: 0
+    seq: 2
+    total_failures: 1
+  pass.tap:
+    elapsed: 0.0001068115234375
+    gen: 1
+    last_pass_time: 1795973283.30247
+    last_result: 0
+    last_run_time: 1795973283.30247
+    last_todo: 0
+    seq: 1
+    total_passes: 1
+version: 1
+...

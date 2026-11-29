@@ -1,0 +1,77 @@
+{
+  "pass": {
+    "tap": "1..1\nok 1\n",
+    "success": true,
+    "result": "PASS"
+  },
+  "fail": {
+    "tap": "1..1\nnot ok 1\n",
+    "success": false,
+    "result": "FAIL"
+  },
+  "empty": {
+    "tap": "",
+    "success": false,
+    "result": "FAIL"
+  },
+  "skip-all": {
+    "tap": "1..0 # SKIP unavailable\n",
+    "success": true,
+    "result": "NOTESTS"
+  },
+  "out-of-order": {
+    "tap": "1..2\nok 2\nok 1\n",
+    "success": false,
+    "result": "FAIL"
+  },
+  "duplicate-plan": {
+    "tap": "1..1\nok 1\n1..1\n",
+    "success": false,
+    "result": "FAIL"
+  },
+  "premature-eof": {
+    "tap": "1..2\nok 1\n",
+    "success": false,
+    "result": "FAIL"
+  },
+  "todo": {
+    "tap": "1..2\nnot ok 1 # TODO pending\nok 2 # TODO fixed\n",
+    "success": true,
+    "result": "PASS"
+  },
+  "strict": {
+    "tap": "TAP version 13\npragma +strict\n1..1\nunrecognized\nok 1\n",
+    "success": false,
+    "result": "FAIL"
+  },
+  "bailout": {
+    "tap": "1..2\nok 1\nBail out! broken\n",
+    "success": false,
+    "result": "FAIL"
+  },
+  "nested": {
+    "tap": "TAP version 13\n# Subtest: child\n    1..1\n    not ok 2\nok 1 - child\n1..1\n",
+    "success": true,
+    "result": "PASS"
+  },
+  "yaml": {
+    "tap": "TAP version 13\n1..1\nok 1\n  ---\n  message: café\n  ...\n",
+    "success": true,
+    "result": "PASS"
+  },
+  "missing-version-yaml": {
+    "tap": "1..1\nok 1\n  ---\n  message: café\n  ...\n",
+    "success": true,
+    "result": "PASS"
+  },
+  "tail-plan": {
+    "tap": "ok 1\n1..1",
+    "success": true,
+    "result": "PASS"
+  },
+  "version-14": {
+    "tap": "TAP version 14\n1..1\nok 1\n",
+    "success": true,
+    "result": "PASS"
+  }
+}
