@@ -5,7 +5,9 @@
 [![Node.js 22.12 or later](https://img.shields.io/badge/Node.js-%E2%89%A522.12-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Run any program that emits TAP and get a live terminal report with colors, nested progress, and millisecond timing. The command also reads saved TAP files, schedules parallel jobs, preserves version 1 test history, and writes TAP archives.
+`zprove` is a port of `prove` from Perl's `Test::Harness` to `node.js`.
+
+`zprove` runs any program that emits TAP and prints a live terminal report with colors, nested progress, and millisecond timing. `zprove` is compatible with Perl `prove` saved TAP files and archives. `zprove` schedules parallel jobs, preserves version 1 test history, and writes TAP archives.
 
 ## Install
 
