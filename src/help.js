@@ -26,11 +26,12 @@ Display:
       --directives         Show assertions with TAP directives
       --expand N           Expand N levels of subtests
   -f, --failures           Show failing assertions
+      --formatter NAME     Select TAP::Formatter::Console or TAP::Formatter::File
       --normalize          Normalize displayed TAP assertions
   -o, --comments           Show TAP comments
-  -p, --parse              Show unrecognized TAP lines
+  -p, --parse              Show all TAP parse errors
       --poll MS            Refresh live counts every MS milliseconds
-  -q, --quiet              Suppress progress rows
+  -q, --quiet              Suppress TAP details
   -Q, --QUIET              Show the summary only
       --timer              Show elapsed times
       --utf, --noutf       Use Unicode or ASCII indicators

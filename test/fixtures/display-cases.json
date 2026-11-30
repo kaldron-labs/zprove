@@ -22,7 +22,7 @@
     "flags": [
       "--timer"
     ],
-    "stdout": "[<clock>] pass.tap ..... ok <<ms> (<ms> usr + <ms> sys = <ms> CPU)\n[<clock>] fail.tap ..... \nFailed 1/1 subtests \n[<clock>] skip-all.tap ... skipped: unavailable\n[<clock>]\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "stdout": "[<clock>] pass.tap ..... ok <ms> (<ms> usr + <ms> sys = <ms> CPU)\n[<clock>] fail.tap ..... \nFailed 1/1 subtests \n[<clock>] skip-all.tap ... skipped: unavailable\n[<clock>]\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
     "exitCode": 1
   },
   {
@@ -31,6 +31,34 @@
       "60"
     ],
     "stdout": "pass.tap ................................................ ok\nfail.tap ................................................ \nFailed 1/1 subtests \nskip-all.tap ............................................ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "-q"
+    ],
+    "stdout": "pass.tap ................ ok\nfail.tap ................ \nFailed 1/1 subtests \nskip-all.tap ............ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "--noutf"
+    ],
+    "stdout": "pass.tap ........... ok\nfail.tap ........... \nFailed 1/1 subtests \nskip-all.tap ....... skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "--color"
+    ],
+    "stdout": "pass.tap ................ ok\nfail.tap ................ \nFailed 1/1 subtests \nskip-all.tap ............ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
+    "exitCode": 1
+  },
+  {
+    "flags": [
+      "--width=10"
+    ],
+    "stdout": "pass.tap ................ ok\nfail.tap ................ \nFailed 1/1 subtests \nskip-all.tap ............ skipped: unavailable\n\nTest Summary Report\n-------------------\nfail.tap    (Wstat: 0 Tests: 1 Failed: 1)\n  Failed test:  1\nFiles=3, Tests=2, <ms> wallclock (<ms> usr + <ms> sys = <ms> CPU)\nResult: FAIL\n",
     "exitCode": 1
   }
 ]

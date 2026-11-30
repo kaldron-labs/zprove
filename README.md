@@ -15,7 +15,7 @@ No local build is required.
 ### npm
 
 ```sh
-npm install --global --allow-remote=root https://github.com/kaldron-labs/zprove/releases/download/v0.1.1/zprove-0.1.1.tgz
+npm install --global --allow-remote=root https://github.com/kaldron-labs/zprove/releases/download/v0.2.0/zprove-0.2.0.tgz
 ```
 
 The `--allow-remote=root` flag lets npm 12 install the specified GitHub URL. Older npm versions can omit it.
@@ -23,7 +23,7 @@ The `--allow-remote=root` flag lets npm 12 install the specified GitHub URL. Old
 ### pnpm
 
 ```sh
-pnpm add --global https://github.com/kaldron-labs/zprove/releases/download/v0.1.1/zprove-0.1.1.tgz
+pnpm add --global https://github.com/kaldron-labs/zprove/releases/download/v0.2.0/zprove-0.2.0.tgz
 ```
 
 If pnpm reports that its global bin directory is missing, run `pnpm setup` and open a new shell.

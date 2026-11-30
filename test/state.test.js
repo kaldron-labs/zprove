@@ -65,9 +65,9 @@ test('uses the last save for current fields and keeps the opposite outcome', asy
     await new Promise((resolve, reject) => {
       const timeout = setTimeout(() => reject(new Error('Emitter did not reach the barrier')), 3000);
       waiting.once('error', reject);
-      waiting.stdout.on('data', chunk => {
+      waiting.stderr.on('data', chunk => {
         output += chunk;
-        if (output.includes('ok 1 - before release')) {
+        if (output.includes('Emitter ready')) {
           clearTimeout(timeout);
           resolve();
         }

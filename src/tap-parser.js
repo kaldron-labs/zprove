@@ -1,5 +1,7 @@
 import { StringDecoder } from 'node:string_decoder';
 
+export const MAX_TAP_VERSION = 14;
+
 function counters() {
   return { count: 0, plan: null, failed: [], todo: [], todoPassed: [], skipped: [], problems: [] };
 }
@@ -87,7 +89,7 @@ export class TapParser {
       if (version && !depth) {
         const declared = Number(version[1]);
         if (!first) this.errors.push('If TAP version is present it must be the first line of output');
-        else if (declared < 13 || declared > 14) this.errors.push(`Unsupported TAP version ${declared}`);
+        else if (declared < 13 || declared > MAX_TAP_VERSION) this.errors.push(`Unsupported TAP version ${declared}`);
         else this.version = declared;
         this.onEvent({ ...event, type: 'version', version: declared });
         return;

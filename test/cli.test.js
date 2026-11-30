@@ -26,7 +26,7 @@ beforeEach(() => {
 afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
 test('version and CLI names', () => {
-  expect(run(['--version']).stdout).toBe('zprove 0.1.1\n');
+  expect(run(['--version']).stdout).toBe('zprove 0.2.0\n');
   expect(run(['--man']).status).toBe(1);
   expect(run(['-H']).status).toBe(1);
   expect(run(['--force']).status).toBe(1);
@@ -65,11 +65,32 @@ test('distinguishes TAP and process failures', () => {
   expect(run(['--ignore-exit', ...args]).status).toBe(0);
 });
 
+test.each(['-v', '-vm'])('sets the fork harness environment for %s emitters', flags => {
+  const result = run([flags, '--tapversion=12', '--exec', `"${process.execPath}"`, emitter, '::', 'environment']);
+  expect(result.status).toBe(0);
+  expect(result.stdout).toContain('["1","4.01","14","1","1"]');
+});
+
+test('parse shows every error without enabling verbose TAP', () => {
+  writeFileSync(path.join(directory, 'malformed.tap'), '1..7\n' + 'ok 10\n'.repeat(7));
+  const compact = run(['malformed.tap']);
+  const expanded = run(['-p', 'malformed.tap']);
+  expect(compact.stdout.match(/Tests out of sequence/g)).toHaveLength(5);
+  expect(expanded.stdout.match(/Tests out of sequence/g)).toHaveLength(7);
+  expect(expanded.stdout).not.toContain('\nok 10\n');
+});
+
+test('selects the requested built-in formatter for redirected output', () => {
+  expect(run(['--formatter=TAP::Formatter::Console', 'pass.tap']).stdout).toContain(' ✓\n');
+  expect(run(['--formatter=TAP::Formatter::File', 'pass.tap']).stdout).toContain(' ok\n');
+  expect(run(['--formatter=Unsupported', 'pass.tap']).status).toBe(1);
+});
+
 for (const { flags, stdout, exitCode } of displays) {
   test(`redirected display ${flags.join(' ') || 'default'}`, () => {
     const result = run([...flags, 'pass.tap', 'fail.tap', 'skip-all.tap']);
     expect(result.status).toBe(exitCode);
-    const normalized = result.stdout.replace(/\d+ms/g, '<ms>').replace(/^\[\d\d:\d\d:\d\d[^\]]*\]/gm, '[<clock>]');
+    const normalized = result.stdout.replace(/<?\d+ms/g, '<ms>').replace(/^\[\d\d:\d\d:\d\d[^\]]*\]/gm, '[<clock>]');
     expect(normalized).toBe(stdout);
   });
 }

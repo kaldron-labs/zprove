@@ -34,7 +34,7 @@ export async function run(schedule, options, display, archive) {
       } catch (error) {
         const verdict = parser.finish({ launchError: error.message });
         observations.push({ name, started, ended: Date.now() / 1000, verdict });
-        display.end(name, verdict, started);
+        display.end(name, verdict);
         return;
       }
       active.add(source);
@@ -53,7 +53,7 @@ export async function run(schedule, options, display, archive) {
       spool = undefined;
       const ended = verdict.bailout === null ? Date.now() / 1000 : null;
       observations.push({ name, started, ended, verdict });
-      display.end(name, verdict, started);
+      display.end(name, verdict);
       if (verdict.bailout !== null) stop({ type: 'bailout', reason: verdict.bailout });
     } catch (error) {
       if (!signal.aborted) {

@@ -41,7 +41,7 @@ test('npm and pnpm install and execute the same packed CLI', { timeout: 180000 }
   const directory = mkdtempSync(path.join(tmpdir(), 'zprove install '));
   try {
     tool('npm', ['pack', '--pack-destination', directory], root);
-    const tarball = path.join(directory, 'zprove-0.1.1.tgz');
+    const tarball = path.join(directory, 'zprove-0.2.0.tgz');
     const usage = path.join(directory, 'usage');
     mkdirSync(usage);
     writeFileSync(path.join(usage, 'saved.tap'), '1..1\nok 1 - replay\n');
@@ -57,7 +57,7 @@ test('npm and pnpm install and execute the same packed CLI', { timeout: 180000 }
       writeFileSync(path.join(install, 'package.json'), JSON.stringify({ name: 'install-probe', private: true }));
       tool(manager, manager === 'npm' ? ['install', '--no-audit', '--no-fund', tarball] : ['add', tarball], install);
       const bin = path.join(install, 'node_modules', '.bin', process.platform === 'win32' ? 'zprove.cmd' : 'zprove');
-      expect(tool(bin, ['--norc', '--version'], usage).trim()).toBe('zprove 0.1.1');
+      expect(tool(bin, ['--norc', '--version'], usage).trim()).toBe('zprove 0.2.0');
       const help = tool(bin, ['--norc', '--help'], usage);
       expect(help).toMatch(/^Usage: zprove /);
       expect(tool(bin, ['--norc', '-h'], usage)).toBe(help);

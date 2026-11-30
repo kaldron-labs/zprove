@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { accessSync, constants, createReadStream, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MAX_TAP_VERSION } from './tap-parser.js';
 
 const windows = process.platform === 'win32';
 
@@ -77,7 +78,7 @@ export function openSource(source, { merge, verbose, verbosity }) {
     const stdout = createReadStream(source.file);
     return { stdout, status: Promise.resolve({ code: 0 }), abandon: () => stdout.destroy() };
   }
-  const env = { ...process.env, HARNESS_ACTIVE: '1' };
+  const env = { ...process.env, HARNESS_ACTIVE: '1', HARNESS_VERSION: '4.01', TAP_VERSION: String(MAX_TAP_VERSION) };
   if (verbose) env.TEST_VERBOSE = '1';
   if (verbosity > 0) env.HARNESS_IS_VERBOSE = '1';
 

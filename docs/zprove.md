@@ -23,13 +23,18 @@ Use `-h` or `--help` to display usage and options.
 
 ## Display
 
-- `-v, --verbose` prints TAP. `-q, --quiet` suppresses progress rows. `-Q, --QUIET` displays the summary.
-- `-f, --failures`, `-o, --comments`, `-p, --parse` and `--directives` display selected TAP lines.
+- `-v, --verbose` prints TAP. `-q, --quiet` suppresses TAP details. `-Q, --QUIET` displays the summary.
+- `-f, --failures`, `-o, --comments` and `--directives` display selected TAP lines. `-p, --parse` shows all TAP parse errors.
 - `-c, --color` enables color. `--nocolor` disables it.
 - `--utf` and `--noutf` select Unicode or ASCII indicators.
 - `--count` and `--nocount` control live assertion counts. `--poll MS` sets their refresh interval.
 - `-x` expands one subtest level. `--expand N` sets the depth.
-- `--width N` changes the progress layout width. `--timer` shows times. `--normalize` normalizes displayed TAP.
+- `--width N` sets the progress layout width, with a minimum of 28 columns. The default fits the longest test name and status field, capped at the terminal width. On a terminal, expanded subtests use the full terminal width by default.
+- `--timer` shows per-test times. `--normalize` normalizes displayed TAP.
+
+Redirected output groups TAP by test and uses plain text. Use `--formatter TAP::Formatter::Console` or `--formatter TAP::Formatter::File` to select the built-in output format explicitly. The console formatter honors `NO_COLOR` and `ANSI_COLORS_DISABLED` and uses `HARNESS_SUMMARY_COLOR_SUCCESS` and `HARNESS_SUMMARY_COLOR_FAIL` for the success and failure colors.
+
+Emitters receive `HARNESS_ACTIVE=1`, `HARNESS_VERSION=4.01` and `TAP_VERSION=14` for compatibility with the fork. `--verbose` also sets `TEST_VERBOSE=1` and `HARNESS_IS_VERBOSE=1`.
 
 ## Run history
 

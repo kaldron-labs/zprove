@@ -23,25 +23,27 @@ function start(args) {
     child.once('error', reject);
     child.once('close', status => resolve({ status, stdout, stderr }));
   });
-  function after(text, action) {
+  function afterDiagnostic(text, action) {
     function onData() {
-      if (!stdout.includes(text)) return;
-      child.stdout.off('data', onData);
+      if (!stderr.includes(text)) return;
+      child.stderr.off('data', onData);
       action();
     }
-    child.stdout.on('data', onData);
+    child.stderr.on('data', onData);
     onData();
   }
-  return { child, result, after };
+  return { child, result, afterDiagnostic, get stdout() { return stdout; } };
 }
 
-test('delivers merged output while the emitter is waiting on inherited stdin', async () => {
-  const run = start(['-vm', '--exec', `"${process.execPath}"`, emitter, '::', 'barrier']);
-  run.after('ok 1 - before release', () => run.child.stdin.end('go\n'));
+test('buffers redirected merged TAP until the emitter finishes', async () => {
+  const run = start(['-vm', '--exec', `"${process.execPath}"`, emitter, '::', 'barrier', 'ready']);
   try {
+    await expect.poll(() => existsSync(path.join(directory, 'ready'))).toBe(true);
+    expect(run.stdout).toBe('');
+    run.child.stdin.end('go\n');
     const result = await run.result;
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain('ok 2 - after release');
+    expect(result.stdout).toContain('ok 1 - before release\nok 2 - after release');
   } finally {
     if (run.child.exitCode === null) run.child.kill();
   }
@@ -76,12 +78,12 @@ test.each(['directory', 'tar'])('bailout leaves queued jobs unstarted and the %s
 test.skipIf(process.platform === 'win32').each([false, true])('parallel Ctrl-C with trap=%s', async trap => {
   writeFileSync(path.join(directory, 'done.cjs'), "console.log('1..1\\nnot ok 1 - completed')");
   writeFileSync(path.join(directory, 'block.cjs'), "console.log('1..1\\n# waiting');setTimeout(()=>{},1200)");
-  writeFileSync(path.join(directory, 'other.cjs'), "console.log('1..1\\n# interrupt here');setTimeout(()=>{},1200)");
+  writeFileSync(path.join(directory, 'other.cjs'), "console.error('interrupt here');setTimeout(()=>{},1200)");
   writeFileSync(path.join(directory, 'queued.cjs'), "require('node:fs').writeFileSync('queued-started','1')");
   writeFileSync(path.join(directory, 'archive.tar'), 'prior archive');
   const run = start(['-j2', '-v', ...(trap ? ['--trap'] : []), '--exec', `"${process.execPath}"`,
     '--state=save', '--statefile', 'state', '-a', 'archive.tar', 'done.cjs', 'block.cjs', 'other.cjs', 'queued.cjs']);
-  run.after('# interrupt here', () => run.child.kill('SIGINT'));
+  run.afterDiagnostic('interrupt here', () => run.child.kill('SIGINT'));
   const result = await run.result;
   expect(result.status).toBe(trap ? 0 : 130);
   expect(result.stdout.includes('Test run interrupted!')).toBe(trap);

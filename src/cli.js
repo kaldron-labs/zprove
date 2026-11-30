@@ -9,6 +9,7 @@ import { run } from './run.js';
 import { loadRules, makeSchedule } from './scheduler.js';
 import { selectFiles } from './select.js';
 import { historySelection, readHistory, saveHistory } from './state.js';
+import { MAX_TAP_VERSION } from './tap-parser.js';
 
 const flags = {
   verbose: 'v', failures: 'f', comments: 'o', shuffle: 's', color: 'c', colour: '',
@@ -17,7 +18,7 @@ const flags = {
   'ignore-exit': '', trap: '', help: 'h', '?': '?', version: 'V'
 };
 const values = { exec: 'e', archive: 'a', jobs: 'j', ext: '', state: '', statefile: '', rules: '',
-  tapversion: '', expand: '', poll: '', width: '' };
+  tapversion: '', expand: '', poll: '', width: '', formatter: '' };
 const repeat = new Set(['ext', 'state', 'rules']);
 const negations = new Set(['color', 'colour', 'count', 'utf']);
 const options = Object.fromEntries([
@@ -124,7 +125,10 @@ export function parseOptions(argv, env = process.env) {
       throw new Error(`--${name} expects an integer of at least ${minimum}`);
     } else config[name] = Number(config[name]);
   }
-  if (config.tapversion > 14) throw new Error('--tapversion expects 12, 13 or 14');
+  if (config.tapversion > MAX_TAP_VERSION) throw new Error('--tapversion expects 12, 13 or 14');
+  if (config.formatter !== undefined && !['TAP::Formatter::Console', 'TAP::Formatter::File'].includes(config.formatter)) {
+    throw new Error('--formatter expects TAP::Formatter::Console or TAP::Formatter::File');
+  }
   if ([config.verbose, config.quiet, config.QUIET].filter(Boolean).length > 1) {
     throw new Error('Only one of --verbose, --quiet or --QUIET should be specified');
   }
