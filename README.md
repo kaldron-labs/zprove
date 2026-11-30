@@ -9,15 +9,23 @@ Run any program that emits TAP and get a live terminal report with colors, neste
 
 ## Install
 
-Requires Node.js 22.12 or later. Install from the [GitHub release](https://github.com/kaldron-labs/zprove/releases) with either package manager:
+Requires Node.js 22.12 or later. Choose one package manager to install the [GitHub release](https://github.com/kaldron-labs/zprove/releases).
+No local build is required.
+
+### npm
 
 ```sh
 npm install --global --allow-remote=root https://github.com/kaldron-labs/zprove/releases/download/v0.1.1/zprove-0.1.1.tgz
+```
+
+The `--allow-remote=root` flag lets npm 12 install the specified GitHub URL. Older npm versions can omit it.
+
+### pnpm
+
+```sh
 pnpm add --global https://github.com/kaldron-labs/zprove/releases/download/v0.1.1/zprove-0.1.1.tgz
 ```
 
-The package manager downloads the tarball and installs the `zprove` command. No local build is required.
-The `--allow-remote=root` flag lets npm 12 install the specified GitHub URL. Older npm versions can omit it.
 If pnpm reports that its global bin directory is missing, run `pnpm setup` and open a new shell.
 
 ## Run
