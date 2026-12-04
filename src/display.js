@@ -75,7 +75,8 @@ export class Display {
     this.lines = 0;
     this.started = performance.now();
     this.cpu = process.cpuUsage();
-    this.completedCount = 0;
+    this.completedFiles = 0;
+    this.totalFiles = names.length;
     if (this.tty && this.console && options.verbosity >= -1 && (this.showCount || options.jobs > 1 || options.expand)) {
       this.timer = setInterval(() => this.redraw(true), options.poll);
       this.timer.unref();
@@ -118,6 +119,7 @@ export class Display {
   start(name) {
     this.jobs.set(name, { count: 0, plan: '?', nested: new Map(), results: [], written: false, frame: 0,
       started: performance.now(), cpu: this.options.timer ? process.cpuUsage() : undefined });
+    this.redraw();
   }
 
   event(name, event) {
@@ -192,17 +194,12 @@ export class Display {
     if (!this.timer || !this.jobs.size) return;
     this.clear();
     let line;
-    if (this.jobs.size > 1) {
-      const elapsed = Math.floor((performance.now() - this.started) / 1000);
-      const total = this.completedCount + [...this.jobs.values()].reduce((sum, job) => sum + job.count, 0);
-      if (!total) return;
-      const counts = [...this.jobs.values()].map(({ count, plan }) => `${String(count).padStart(String(plan).length)}/${plan}`);
-      const ruler = `===( ${String(total).padStart(7)};${elapsed}  ${counts.join('  ')} )===`;
-      const padded = ruler.length > this.width
-        ? ruler.slice(0, this.width - 8) + '... )==='
-        : ruler.padEnd(this.width, '=');
+    this.parallel ||= this.jobs.size > 1;
+    if (this.parallel) {
+      const width = Math.max(3, String(this.totalFiles).length);
+      const count = value => String(value).padStart(width, '0');
       if (advance) this.frame++;
-      line = padded.slice(0, -1) + this.spinner(this.frame);
+      line = `[${count(this.completedFiles)}/${count(this.totalFiles)}] ${this.spinner(this.frame)}`;
     } else {
       const [[name, job]] = this.jobs;
       const subtest = [...job.nested].findLast(([depth, row]) => this.options.verbosity <= 0 && depth <= this.options.expand && row.count);
@@ -248,7 +245,7 @@ export class Display {
   end(name, verdict) {
     const job = this.jobs.get(name);
     this.jobs.delete(name);
-    this.completedCount += job.count;
+    this.completedFiles++;
     if (this.options.verbosity >= -1) {
       let prefix = this.prefix(name);
       if (job.written && (!this.tty || !verdict.success)) prefix = '';

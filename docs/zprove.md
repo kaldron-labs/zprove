@@ -30,6 +30,9 @@ Use `-h` or `--help` to display usage and options.
 - `--count` and `--nocount` control live assertion counts. `--poll MS` sets their refresh interval.
 - `-x` expands one subtest level. `--expand N` sets the depth.
 - `--width N` sets the progress layout width, with a minimum of 28 columns. The default fits the longest test name and status field, capped at the terminal width. On a terminal, expanded subtests use the full terminal width by default.
+
+Concurrent runs show completed test files over the scheduled total, such as
+`[001/100]`, followed by a spinner.
 - `--timer` shows per-test times. `--normalize` normalizes displayed TAP.
 
 Redirected output groups TAP by test and uses plain text. Use `--formatter TAP::Formatter::Console` or `--formatter TAP::Formatter::File` to select the built-in output format explicitly. The console formatter honors `NO_COLOR` and `ANSI_COLORS_DISABLED` and uses `HARNESS_SUMMARY_COLOR_SUCCESS` and `HARNESS_SUMMARY_COLOR_FAIL` for the success and failure colors.

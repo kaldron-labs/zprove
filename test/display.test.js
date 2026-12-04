@@ -28,6 +28,27 @@ test('spinner advances while the nested assertion count stays fixed', () => {
   expect(output).toMatch(/\x1b\[1A\x1b\[J\x1b\[\?25h$/);
 });
 
+test('parallel progress counts completed files out of the scheduled total', () => {
+  vi.stubEnv('HARNESS_NOTTY', undefined);
+  const stdout = Object.assign(new PassThrough(), { isTTY: true, columns: 80 });
+  let output = '';
+  stdout.setEncoding('utf8').on('data', chunk => { output += chunk; });
+  const names = Array.from({ length: 100 }, (_, index) => `test-${index}`);
+  const display = new Display(names, { verbosity: 0, jobs: 2, count: true, poll: 40, color: false }, stdout);
+  try {
+    display.start(names[0]);
+    display.start(names[1]);
+    expect(output).toContain('[000/100] ⠇');
+    display.event(names[0], { type: 'assertion', ok: true, depth: 0 });
+    expect(output).not.toContain('[001/100]');
+    display.end(names[0], { success: true });
+    expect(output).toContain('[001/100] ⠇');
+    expect(output).not.toContain('===(');
+  } finally {
+    display.cleanup();
+  }
+});
+
 test.each([[true, '⠇⠋⠙⠸⢰⢠⣄⡆'], [false, '|/-\\']])('cycles the fork spinner with utf=%s', (utf, symbols) => {
   vi.useFakeTimers();
   vi.stubEnv('HARNESS_NOTTY', undefined);
