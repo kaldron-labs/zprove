@@ -1,6 +1,6 @@
 import { spawn, spawnSync } from 'node:child_process';
 import {
-  closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync
+  closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -14,7 +14,7 @@ const holdState = fileURLToPath(new URL('./fixtures/hold-state.js', import.meta.
 const interpreter = ['--exec', `"${process.execPath}"`];
 let directory;
 
-beforeEach(() => { directory = mkdtempSync(path.join(tmpdir(), 'zprove run ')); });
+beforeEach(() => { directory = realpathSync(mkdtempSync(path.join(tmpdir(), 'zprove run '))); });
 afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
 function fixture(name) {
