@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { openArchive } from './archive.js';
 import { Display } from './display.js';
 import { help } from './help.js';
+import { captureSources } from './process.js';
 import { run } from './run.js';
 import { loadRules, makeSchedule } from './scheduler.js';
 import { selectFiles } from './select.js';
@@ -17,7 +18,7 @@ const flags = {
   quiet: 'q', QUIET: 'Q', merge: 'm', directives: '', normalize: '', timer: '',
   'ignore-exit': '', trap: '', help: 'h', '?': '?', version: 'V'
 };
-const values = { exec: 'e', archive: 'a', jobs: 'j', ext: '', state: '', statefile: '', rules: '',
+const values = { exec: 'e', archive: 'a', jobs: 'j', logdir: 'l', ext: '', state: '', statefile: '', rules: '',
   tapversion: '', expand: '', poll: '', width: '', formatter: '' };
 const repeat = new Set(['ext', 'state', 'rules']);
 const negations = new Set(['color', 'colour', 'count', 'utf']);
@@ -132,6 +133,10 @@ export function parseOptions(argv, env = process.env) {
   if ([config.verbose, config.quiet, config.QUIET].filter(Boolean).length > 1) {
     throw new Error('Only one of --verbose, --quiet or --QUIET should be specified');
   }
+  if (config.logdir !== undefined) {
+    if (config.merge) throw new Error('--merge cannot be used with --logdir');
+    config.logdir = path.resolve(config.logdir);
+  }
   const verbosity = config.verbose ? 1 : config.QUIET ? -2 : config.quiet ? -1 : Number(env.HARNESS_VERBOSE) || Number(Boolean(env.HARNESS_VERBOSE));
   return {
     ...config, count: config.count ?? true, positionals, testArgs, verbosity,
@@ -161,10 +166,11 @@ export async function main(argv) {
     return 0;
   }
   const schedule = makeSchedule(names, loadRules(options.rules));
+  const sources = options.logdir === undefined ? undefined : captureSources(names, options);
   const archive = openArchive(options.archive);
   const display = new Display(names, options);
   try {
-    const { observations, interruption } = await run(schedule, options, display, archive);
+    const { observations, interruption } = await run(schedule, options, display, archive, sources);
     if (interruption?.type === 'interrupt' && !options.trap) return 130;
     display.finish(observations, interruption);
     if (requested.save) await saveHistory(statefile, observations);

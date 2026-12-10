@@ -46,10 +46,10 @@ test('npm and pnpm install and execute the same packed CLI', { timeout: 180000 }
     mkdirSync(usage);
     writeFileSync(path.join(usage, 'saved.tap'), '1..1\nok 1 - replay\n');
     writeFileSync(path.join(usage, 'bad.tap'), '1..1\nnot ok 1\n');
+    writeFileSync(path.join(usage, 'emit.cjs'), "console.log('1..1');console.log('ok 1 - interpreter')");
     const native = process.platform === 'win32' ? 'native.exe' : 'native';
     if (process.platform === 'win32') {
       copyFileSync(process.execPath, path.join(usage, native));
-      writeFileSync(path.join(usage, 'emit.cjs'), "console.log('1..1');console.log('ok 1 - interpreter')");
     } else tool(process.env.CC ?? 'cc', [fixture, '-o', native], usage);
     for (const manager of ['npm', 'pnpm']) {
       const install = path.join(directory, manager);
@@ -68,7 +68,7 @@ test('npm and pnpm install and execute the same packed CLI', { timeout: 180000 }
         expect(tool(bin, ['--norc', '--exec', 'native.exe', 'emit.cjs'], usage)).toContain('Result: PASS');
       } else {
         expect(tool(bin, ['--norc', native], usage)).toContain('Result: PASS');
-        expect(tool(bin, ['--norc', '--exec', 'cat', 'saved.tap'], usage)).toContain('Result: PASS');
+        expect(tool(bin, ['--norc', '--exec', `"${process.execPath}"`, 'emit.cjs'], usage)).toContain('Result: PASS');
       }
       const manifest = JSON.parse(readFileSync(path.join(install, 'node_modules', 'zprove', 'package.json')));
       expect(manifest.bin).toEqual({ zprove: 'bin/zprove.js' });

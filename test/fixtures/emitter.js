@@ -1,5 +1,7 @@
+import { spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { writeFileSync, writeSync } from 'node:fs';
+import path from 'node:path';
 
 switch (process.argv[2]) {
   case 'merge':
@@ -16,6 +18,24 @@ switch (process.argv[2]) {
     process.stdin.pause();
     writeSync(1, 'ok 2 - after release\n');
     break;
+  case 'diagnostic': {
+    const name = path.basename(process.argv[1], '.mjs');
+    const payload = process.argv[3] ?? name;
+    writeSync(2, payload + '\n');
+    if (process.argv[4] === 'subprocess') {
+      const child = spawnSync(process.execPath, ['-e', "process.stderr.write('descendant\\n')"], { stdio: 'inherit' });
+      if (child.status !== 0) throw new Error('Diagnostic subprocess failed');
+    }
+    if (process.argv[4] === 'barrier') {
+      process.stdin.resume();
+      writeFileSync(process.argv[5], 'ready');
+      await once(process.stdin, 'data');
+      process.stdin.pause();
+      writeSync(2, 'after release\n');
+    }
+    console.log(`1..1\n${name === 'fail' ? 'not ok' : 'ok'} 1 - ${name}`);
+    break;
+  }
   case 'environment': {
     const keys = ['HARNESS_ACTIVE', 'HARNESS_VERSION', 'TAP_VERSION', 'TEST_VERBOSE', 'HARNESS_IS_VERBOSE'];
     console.log('1..1\nok 1 - ' + JSON.stringify(keys.map(key => process.env[key] ?? null)));

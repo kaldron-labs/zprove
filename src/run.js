@@ -2,7 +2,7 @@ import { TapParser } from './tap-parser.js';
 import { openSource, sourceFor } from './process.js';
 import { runSchedule } from './scheduler.js';
 
-export async function run(schedule, options, display, archive) {
+export async function run(schedule, options, display, archive, sources) {
   const observations = [];
   const cancellation = new AbortController();
   const { signal } = cancellation;
@@ -30,11 +30,16 @@ export async function run(schedule, options, display, archive) {
     try {
       spool = archive?.open(name);
       try {
-        source = openSource(sourceFor(name, options), options);
+        source = await openSource(sources?.get(name) ?? sourceFor(name, options), name, options, signal);
       } catch (error) {
+        if (signal.aborted) return;
         const verdict = parser.finish({ launchError: error.message });
         observations.push({ name, started, ended: Date.now() / 1000, verdict });
         display.end(name, verdict);
+        return;
+      }
+      if (signal.aborted) {
+        source.abandon();
         return;
       }
       active.add(source);

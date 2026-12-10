@@ -11,6 +11,7 @@ Use `-h` or `--help` to display usage and options.
 
 - `-j, --jobs N` sets the maximum number of concurrent emitters.
 - `-e, --exec COMMAND` chooses an interpreter and optional arguments. An empty command requests direct execution.
+- `-l, --logdir DIR` captures each emitter's stderr in `DIR/<program>.log`, using the selected program or script's basename. Relative directories are resolved from the invocation directory. Each launch keeps up to eight numbered backups, from `.log.1` through `.log.8`. Without this option, diagnostics go to zprove's stderr, regardless of `Z_LOGDIR`. Saved TAP replay creates no log. This option cannot be combined with `--merge`.
 - `-m, --merge` feeds stdout and stderr into the same TAP stream in write order.
 - `--ignore-exit` uses the TAP verdict even when the emitter exits unsuccessfully. TAP 13 and later can override this with the `ignore_exit` pragma.
 - `--tapversion N` selects the default TAP version.

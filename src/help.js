@@ -10,6 +10,8 @@ Test selection and execution:
       --ext EXT            Discover this file extension (repeatable)
       --ignore-exit        Use the TAP verdict regardless of exit status
   -j, --jobs N             Run up to N emitters concurrently (default: 1)
+  -l, --logdir DIR         Capture stderr in DIR/<program>.log with eight numbered backups
+                           Default: forward diagnostics to zprove's stderr
   -m, --merge              Merge emitter stderr into the TAP stream
   -r, --recurse            Search directories recursively (default root: .)
       --reverse            Reverse the test order

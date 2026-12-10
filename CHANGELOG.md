@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Capture per-emitter stderr with `-l` or `--logdir`, retaining eight numbered backups.
+
 ## 0.2.0
 
 - Match the forked `prove` width, status alignment, spinner frames, and timing colors.

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +45,19 @@ test('prints plain-text usage and options to stdout and exits before running tes
   for (const alias of ['-h', '-?']) {
     expect(run([alias])).toMatchObject({ status: 0, stdout: result.stdout, stderr: '' });
   }
+});
+
+test.each(['--version', '--help', '--dry'])('%s does not create log files or directories', flag => {
+  const result = run(['-l', 'logs with spaces', flag, '--exec', `"${process.execPath}"`, emitter]);
+  expect(result.status).toBe(0);
+  expect(existsSync(path.join(directory, 'logs with spaces'))).toBe(false);
+});
+
+test.each(['-l', '--logdir'])('%s rejects merged stderr', flag => {
+  const result = run([flag, 'logs', '--merge', 'pass.tap']);
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain('--merge cannot be used with --logdir');
+  expect(existsSync(path.join(directory, 'logs'))).toBe(false);
 });
 
 test('appends names from stdin after explicit selections', () => {
